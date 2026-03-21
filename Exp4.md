@@ -1,57 +1,94 @@
-USE company2cse20G1;
-show tables;
-SELECT * FROM EMPLOYEE;
+#  RETRIEVING DATA – EMPLOYEE TABLE
 
-# 1. Display the list of employees who have joined the company
-# before 30th June 80 or after 31st Dec 81.
-SELECT * FROM EMPLOYEE WHERE HIREDATE < '1980-06-30' OR HIREDATE > '1981-12-31';
+## 1. Employees who joined before 30-Jun-1980 OR after 31-Dec-1981
 
-# 2. Display the names of employees whose names have second
-# alphabet A in their names.
-SELECT ENAME FROM EMPLOYEE WHERE ENAME LIKE '_A%';
+```sql
+SELECT * FROM employee
+WHERE hiredate < '1980-06-30' OR hiredate > '1981-12-31';
+```
 
-# 3 . Display the names of employees whose name is exactly five
-# characters in length
-SELECT ENAME FROM EMPLOYEE WHERE ENAME LIKE '_____';
-# OR 
-SELECT ENAME FROM EMPLOYEE WHERE LENGTH(ENAME) = 5;
+## 2. Names of employees whose second alphabet is A
 
-# 5. Display the names of employees who are not working as
-# salesman or clerk or analyst.
-SELECT ENAME, JOB FROM EMPLOYEE WHERE JOB NOT IN ('SALEMAN','CLERK','ANALYST');
+\_ → first character, A → second character
 
-# 6. Display the name of the employee along with their annual
-# salary (sal*12). The name of the employee earning highest
-# salary should appear first.
-SELECT ENAME, SAL * 12 AS ANNUAL_SALARY FROM EMPLOYEE ORDER BY ANNUAL_SALARY DESC;
+```sql
+SELECT ename
+FROM employee
+WHERE ename LIKE '_A%';
+```
 
-# 7. Display name, sal, hra, pf, da, totalsal for each employee. The
-# output should be in the order of total sal, hra 15% of sal, da
-# 10% of sal, pf 5% of sal. Total salary will be sal+((hra+da)-pf).
-SELECT ENAME , SAL, 
-SAL * 0.15 AS HRA,
-SAL * 0.10 AS DA,
-SAL * 0.05 AS PF,
-(SAL + (SAL * 0.15) + (SAL * 0.10) - (SAL * 0.05)) AS TOTAL_SALARY
-FROM EMPLOYEE 
-ORDER BY TOTAL_SALARY DESC;
+## 3. Names of employees whose name is exactly 5 characters
 
-# 8. Update the salary of each employee by 10% increment who are
-# not eligible for commission.
-UPDATE EMPLOYEE SET SAL = SAL * 1.10 WHERE COMM IS NULL;
-SELECT * FROM EMPLOYEE;
+```sql
+SELECT ename
+FROM employee
+WHERE LENGTH(ename) = 5;
+```
 
-# 9. Display those employees whose salary is more than 3000 after
-# giving 20% increment.
-SELECT ENAME , SAL, SAL * 1.20 AS INCREMENTED_SALARY 
-FROM EMPLOYEE 
-WHERE SAL * 1.20 > 3000; 
+## 4. Names of employees whose second alphabet is A
+(same as Q2 – repeated in syllabus)
 
-# 10. Display those employees whose salary contains atleast 3 digits.
-SELECT ENAME,SAL 
-FROM EMPLOYEE WHERE 
-SAL >= 100;
-# OR 
-SELECT ENAME, SAL 
-FROM EMPLOYEE 
-WHERE LENGTH (SAL) >= 3;
+```sql
+SELECT ename FROM employee
+WHERE ename LIKE '_A%';
+```
+
+
+## 5. Employees NOT working as salesman, clerk or analyst
+
+```sql
+SELECT ename
+FROM employee
+WHERE job NOT IN ('SALESMAN','CLERK','ANALYST');
+
+```
+
+## 6. Employee name & annual salary,
+highest salary first
+
+```sql
+SELECT ename, sal*12 AS annual_salary FROM employee
+ORDER BY sal DESC;
+```
+
+## 7. Name, sal, hra, pf, da, totalsal
+
+HRA = 15% of sal
+
+DA = 10% of sal
+
+PF = 5% of sal
+
+TotalSal = (sal + hra + da) − pf
+
+```sql
+SELECT
+    ename,
+    sal,
+    sal*0.15 AS hra,
+    sal*0.10 AS da,
+    sal*0.05 AS pf,
+    (sal + (sal*0.15) + (sal*0.10) - (sal*0.05)) AS totalsal
+FROM employee
+ORDER BY totalsal DESC;
+```
+
+
+## 8. Update salary by 10% increment
+
+for employees NOT eligible for commission
+```sql
+UPDATE employee SET sal = sal + (sal * 0.10)
+WHERE comm IS NULL OR comm = 0;
+```
+## 9. Employees whose salary is > 3000 after 20% increment
+
+```sql
+SELECT ename FROM employee WHERE sal + (sal * 0.20) > 3000;
+```
+
+## 10. Employees whose salary contains at least 3 digits
+
+```sql
+SELECT ename, sal FROM employee WHERE LENGTH(sal) >= 3;
+```
